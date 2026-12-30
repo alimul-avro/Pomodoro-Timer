@@ -40,7 +40,32 @@ const pauseBtn = document.getElementById('pauseBtn');
 const resetBtn = document.getElementById('resetBtn');
 const languageSelect = document.getElementById('language');
 const sessionCount = document.getElementById('sessionCount');
-const dingSound = document.getElementById('ding');
+
+// Bell made with the Web Audio API, so the app needs no sound file or network
+let audioContext = null;
+
+function prepareBell() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    audioContext = audioContext || new AudioContextClass();
+    audioContext.resume();
+}
+
+function playBell() {
+    if (!audioContext) return;
+    const start = audioContext.currentTime;
+    [880, 1320].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const time = start + index * 0.25;
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.3, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 1);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start(time);
+        oscillator.stop(time + 1);
+    });
+}
 
 // Update UI text based on selected language
 function updateLanguage() {
@@ -88,18 +113,23 @@ function switchMode() {
 // Start timer
 function startTimer() {
     if (timerInterval) return;
-    
+
+    prepareBell();
+
+    // Count from the clock: browsers slow down intervals in background tabs
+    const endTime = Date.now() + currentDuration * 1000;
+
     timerInterval = setInterval(() => {
-        currentDuration--;
+        currentDuration = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
         updateDisplay();
         
         if (currentDuration <= 0) {
             clearInterval(timerInterval);
             timerInterval = null;
-            dingSound.play();
+            playBell();
             switchMode();
         }
-    }, 1000);
+    }, 250);
 }
 
 // Pause timer
