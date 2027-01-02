@@ -12,6 +12,20 @@
 
 ---
 
+<!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
+## Try it live
+
+Work in 25-minute sessions with breaks. **[Open Pomodoro Timer](https://alimul-avro.github.io/pomodoro-timer/)**. It is free and runs in your browser.
+
+<a href="https://alimul-avro.github.io/pomodoro-timer/"><img src="https://alimul-avro.github.io/home/img/tool-pomodoro-timer.webp" width="560" alt="Pomodoro Timer" /></a>
+
+### How to use it
+
+1. Press Start and work until the bell.
+2. Take the break when the timer switches over.
+3. Pause or reset whenever you need to.
+<!-- tour:end -->
+
 ## Features
 
 - Start, pause, and reset focus and break intervals directly in the browser.
